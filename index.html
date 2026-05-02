@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burger Club | Proprietor Arslan</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        :root {
+            --gold: #ffcc00;
+            --neon-red: #ff3131;
+            --dark-bg: #0a0a0a;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -1;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+        }
+
+        header h1 {
+            font-size: 4rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+        }
+
+        .proprietor {
+            font-style: italic;
+            color: #888;
+            margin-top: 10px;
+        }
+
+        .menu-container {
+            max-width: 1000px;
+            margin: 100px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .menu-item h3 {
+            margin: 0;
+            color: var(--gold);
+            font-size: 1.5rem;
+        }
+
+        .menu-item p {
+            font-size: 0.9rem;
+            color: #ccc;
+            line-height: 1.4;
+        }
+
+        .price {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: var(--neon-red);
+        }
+
+        .badge {
+            background: var(--neon-red);
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 5px;
+            vertical-align: middle;
+            margin-left: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="canvas-container"></div>
+
+    <header>
+        <h1>Burger Club</h1>
+        <p class="proprietor">Curated by Proprietor Arslan</p>
+    </header>
+
+    <div class="menu-container">
+        <div class="menu-item">
+            <h3>The Founder's Heavyweight <span class="badge">Arslan's Choice</span></h3>
+            <p>Double Wagyu beef, aged cheddar, and our secret club sauce.</p>
+            <span class="price">$18.00</span>
+        </div>
+        <div class="menu-item">
+            <h3>The Arslan Special</h3>
+            <p>24k gold-leaf brioche bun with truffle-infused aioli and wild mushrooms.</p>
+            <span class="price">$25.00</span>
+        </div>
+        <div class="menu-item">
+            <h3>Neon Heat</h3>
+            <p>Spicy habanero jam, pepper jack cheese, and crispy jalapeños.</p>
+            <span class="price">$14.50</span>
+        </div>
+        <div class="menu-item">
+            <h3>The Garden Club</h3>
+            <p>Premium plant-based patty, avocado smash, and sprouts.</p>
+            <span class="price">$15.00</span>
+        </div>
+        <div class="menu-item">
+            <h3>Crunch Master</h3>
+            <p>Triple-breaded buttermilk chicken with purple slaw.</p>
+            <span class="price">$13.00</span>
+        </div>
+        <div class="menu-item">
+            <h3>Lava Fries</h3>
+            <p>Thick-cut fries smothered in four-cheese liquid gold.</p>
+            <span class="price">$8.00</span>
+        </div>
+        <div class="menu-item">
+            <h3>Gravity Rings</h3>
+            <p>Beer-battered onion rings served with chipotle dip.</p>
+            <span class="price">$7.00</span>
+        </div>
+        <div class="menu-item">
+            <h3>Club Wings</h3>
+            <p>8 pieces of honey-glazed wings with a smoky finish.</p>
+            <span class="price">$12.00</span>
+        </div>
+        <div class="menu-item">
+            <h3>Midnight Shake</h3>
+            <p>Dark chocolate, activated charcoal, and espresso cream.</p>
+            <span class="price">$9.00</span>
+        </div>
+        <div class="menu-item">
+            <h3>Electric Lemonade</h3>
+            <p>Blue curaçao infused citrus with a fizzy kick.</p>
+            <span class="price">$6.00</span>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2024 Burger Club | Designed for Arslan
+    </footer>
+
+    <script>
+        // 3D Scene Setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        // Create a "Symbolic Burger" using 3D Primitives
+        const group = new THREE.Group();
+
+        // Bun Top
+        const bunTopGeom = new THREE.SphereGeometry(1, 32, 32, 0, Math.PI * 2, 0, Math.PI / 2);
+        const bunMat = new THREE.MeshStandardMaterial({ color: 0xD2B48C });
+        const bunTop = new THREE.Mesh(bunTopGeom, bunMat);
+        bunTop.position.y = 0.5;
+        group.add(bunTop);
+
+        // Patty
+        const pattyGeom = new THREE.CylinderGeometry(1, 1, 0.3, 32);
+        const pattyMat = new THREE.MeshStandardMaterial({ color: 0x4B2C20 });
+        const patty = new THREE.Mesh(pattyGeom, pattyMat);
+        patty.position.y = 0;
+        group.add(patty);
+
+        // Bun Bottom
+        const bunBottomGeom = new THREE.CylinderGeometry(1, 1, 0.2, 32);
+        const bunBottom = new THREE.Mesh(bunBottomGeom, bunMat);
+        bunBottom.position.y = -0.3;
+        group.add(bunBottom);
+
+        scene.add(group);
+
+        // Lights
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambientLight);
+
+        const pointLight = new THREE.PointLight(0xffcc00, 1);
+        pointLight.position.set(5, 5, 5);
+        scene.add(pointLight);
+
+        camera.position.z = 5;
+
+        // Animation Loop
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Rotation
+            group.rotation.y += 0.01;
+            group.rotation.x = Math.sin(Date.now() * 0.001) * 0.2;
+
+            renderer.render(scene, camera);
+        }
+
+        // Handle Mouse Movement to tilt the burger
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) - 0.5;
+            const y = (e.clientY / window.innerHeight) - 0.5;
+            group.position.x = x * 2;
+            group.position.y = -y * 2;
+        });
+
+        // Resize handler
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        animate();
+    </script>
+</body>
+</html>
